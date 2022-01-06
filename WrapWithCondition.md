@@ -1,4 +1,3 @@
-# WrapWithCondition
 Allows you to wrap a field write or void method call with a conditional check.
 
 Your handler method receives the targeted instruction's arguments (optionally followed by the enclosing method's parameters), and should return a boolean indicating whether the operation should go ahead.
