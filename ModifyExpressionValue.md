@@ -1,5 +1,3 @@
-
-# ModifyExpressionValue
 Allows you to tweak the resultant value of a method call, field get or constant.
 
 Your handler method receives the expression's resultant value (optionally followed by the enclosing method's parameters), and should return the adjusted value.
