@@ -26,3 +26,9 @@ private boolean onlyFlyIfAllowed(boolean original) {
 Your handler method would then be called with the result of `shouldFly`, and you could prevent flying should you wish.
 
 Multiple mods can do this at the same time, and all their modifications will be applied.
+
+#### Code Diff
+```diff
+- if (this.shouldFly()) {
++ if (onlyFlyIfAllowed(this.shouldFly())) {
+```
