@@ -40,5 +40,5 @@ Multiple mods can do this at the same time, and all their modifications will be 
 #### Code Diff
 ```diff
 - object1.setX(10);
-+ changeObject(object1).setX(10);
++ changeObject(object1, 10).setX(10);
 ```
