@@ -1,4 +1,4 @@
-Allows you to tweak the resultant value of a method call, field get or constant.
+Allows you to tweak the resultant value of a method call, field get, constant, or new object instantiation.
 
 Your handler method receives the expression's resultant value (optionally followed by the enclosing method's parameters), and should return the adjusted value.
 
