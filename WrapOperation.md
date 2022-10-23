@@ -1,4 +1,6 @@
-Allows you to wrap a method call or field get/set.
+***Support for wrapping `instanceof`s (available since `0.1.1-rc.1`) is experimental and may be changed in a future release.***
+
+Allows you to wrap a method call, field get/set, or `instanceof` check.
 
 Your handler method receives the targeted instruction's arguments and an `Operation` representing the operation being wrapped (optionally followed by the enclosing method's parameters). You should return the same type as the wrapped operation does.
 
@@ -12,6 +14,7 @@ Should be used in favour of `Redirect`s when you are wrapping the original opera
 | Static field get | `private FieldType yourHandlerMethod(Operation<FieldType> original)` |
 | Non-static field write | `private void yourHandlerMethod(OwnerType instance, FieldType newValue, Operation<Void> original)` |
 | Static field write | `private void yourHandlerMethod(FieldType newValue, Operation<Void> original)` |
+| `instanceof` check | `private boolean yourHandlerMethod(Object obj, Operation<Boolean> original)` |
 
 In all of these cases, you can optionally add the enclosing method's parameters to the end, should you require them for additional context.
 
