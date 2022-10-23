@@ -1,5 +1,3 @@
-***This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state.***
-
 Allows you to wrap a method call or field get/set.
 
 Your handler method receives the targeted instruction's arguments and an `Operation` representing the operation being wrapped (optionally followed by the enclosing method's parameters). You should return the same type as the wrapped operation does.
