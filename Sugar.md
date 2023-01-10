@@ -16,9 +16,6 @@ Possible parameters could look like:
 - `@Local(ordinal = 1) BlockPos pos` (captures the second local of type `BlockPos`)
 - `@Local(index = 3) int x` (captures the local with LVT index 3)
 
-### What if the local specified doesn't exist?
-Currently an error will be thrown if this is the case, but options will be provided to handle this case more gracefully in future.
-
 ### Example
 When targeting code such as the following:
 ```java
