@@ -26,7 +26,7 @@ you may wish to change `bl2` in such a way that requires the value of `bl1`.
 
 This could be done like so: 
 ```java
-@ModifyVariable(method = "targetMethod", at = @At("STORE"))
+@ModifyVariable(method = "targetMethod", at = @At("STORE"), ordinal = 1)
 private boolean modifybl2ForReasons(boolean original, @Local(ordinal = 0) boolean bl1) {
 	return original && YourMod.anotherComplexThing(bl1);
 }
