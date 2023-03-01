@@ -6,7 +6,7 @@ Sugared parameters must always be at the *end* of your handler's parameters, but
 
 Currently there is only one type of sugar available, `@Local`, but more will be available in future.
 
-**I am working on support for this in the Minecraft Development IntelliJ plugin. For now just suppress any errors it gives you.**
+**Support for this in the Minecraft Development IntelliJ plugin is only available on the nightly channel. Switching is explained [here](https://mcdev.io/).**
 
 ## `@Local`
 Allows you to capture local variables wherever you need them. Targeting the variables works in exactly the same way as explained [here](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html), so I encourage you to read that.
