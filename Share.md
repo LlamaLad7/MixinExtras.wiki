@@ -1,3 +1,5 @@
+***This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you're on [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).***
+
 Allows you to share values between handler methods in the same target method. This is generally preferable to storing the value in a field because this is thread-safe and does not consume any long-term memory. 
 
 You must provide an ID for the shared value and the annotated parameter's type must be one of [the `LocalRef` family](https://github.com/LlamaLad7/MixinExtras/tree/master/src/main/java/com/llamalad7/mixinextras/sugar/ref). The parameter's name is irrelevant and only the ID in the annotation is used to share matching values.
