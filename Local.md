@@ -29,7 +29,7 @@ Your `ModifyVariable` would work as normal, modifying `bl2`, but you also receiv
 ```
 
 ## Mutability
-`@Local` also allows you to capture mutable *references* to local variables. Targeting the locals works in exactly the same way as above, but instead of the local's type, you use the corresponding reference type.
+`@Local` also allows you to capture mutable *references* to local variables. Targeting the locals works in exactly the same way as above, but instead of the local's type, you use [the corresponding reference type](https://github.com/LlamaLad7/MixinExtras/tree/master/src/main/java/com/llamalad7/mixinextras/sugar/ref).
 
 Possible parameters could look like:
 - `@Local LocalDoubleRef fov` (captures a reference to the only local of type `double` and throws an error if there is more than one)
