@@ -1,5 +1,3 @@
-
-# Local
 Allows you to capture local variables wherever you need them. Targeting the variables works in exactly the same way as explained [here](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html), so I encourage you to read that.
 
 Possible parameters could look like:
