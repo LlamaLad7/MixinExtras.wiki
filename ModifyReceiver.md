@@ -7,6 +7,7 @@ Should be used in favour of `Redirect`s when you are simply inspecting or condit
 |Targeted operation	| Handler signature |
 |--|--|
 | Non-static method call | `private OwnerType yourHandlerMethod(OwnerType receiver, <arguments of the original call>)` |
+| `super.` method call | `private ThisClass yourHandlerMethod(ThisClass receiver, <arguments of the original call>)` |
 | Non-static field write | `private OwnerType yourHandlerMethod(OwnerType receiver, FieldType newValue)` |
 | Non-static field read | `private OwnerType yourHandlerMethod(OwnerType receiver)` |
 
