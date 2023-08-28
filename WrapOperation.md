@@ -7,6 +7,7 @@ Should be used in favour of `Redirect`s when you are wrapping the original opera
 |Targeted operation	| Handler signature |
 |--|--|
 | Non-static method call | `private ReturnType yourHandlerMethod(OwnerType instance, <arguments of the original call>, Operation<ReturnType> original)` |
+| `super.` method call | `private ReturnType yourHandlerMethod(ThisClass instance, <arguments of the original call>, Operation<ReturnType> original)` |
 | Static method call | `private ReturnType yourHandlerMethod(<arguments of the original call>, Operation<ReturnType> original)` |
 | Non-static field get | `private FieldType yourHandlerMethod(OwnerType instance, Operation<FieldType> original)` |
 | Static field get | `private FieldType yourHandlerMethod(Operation<FieldType> original)` |
