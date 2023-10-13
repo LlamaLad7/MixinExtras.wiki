@@ -1,5 +1,3 @@
-***This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you're on [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).***
-
 Allows you to capture local variables wherever you need them. Targeting the variables works in exactly the same way as explained [here](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html), so I encourage you to read that.
 
 Possible parameters could look like:
