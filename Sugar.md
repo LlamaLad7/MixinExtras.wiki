@@ -3,5 +3,3 @@ Sugar allows you take extra parameters in any kind of injector, whether it be an
 Sugared parameters must always be at the *end* of your handler's parameters, but you can have as many as you like in any order.
 
 See the sidebar on the right for the different types of Sugar.
-
-**If the Minecraft Development IntelliJ plugin is giving you errors due to Sugar, update it.**
