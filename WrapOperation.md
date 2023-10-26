@@ -1,4 +1,6 @@
-Allows you to wrap a method call, field get/set, or `instanceof` check.
+_**Note: wrapping object instantiations is currently [in beta](https://github.com/LlamaLad7/MixinExtras/releases). It may be changed in a future release and may cause unforeseen issues in its current state.**_
+
+Allows you to wrap a method call, field get/set, `instanceof` check, or object instantiation.
 
 Your handler method receives the targeted instruction's arguments and an `Operation` representing the operation being wrapped (optionally followed by the enclosing method's parameters). You should return the same type as the wrapped operation does.
 
@@ -14,6 +16,7 @@ Should be used in favour of `Redirect`s when you are wrapping the original opera
 | Non-static field write | `private void yourHandlerMethod(OwnerType instance, FieldType newValue, Operation<Void> original)` |
 | Static field write | `private void yourHandlerMethod(FieldType newValue, Operation<Void> original)` |
 | `instanceof` check | `private boolean yourHandlerMethod(Object obj, Operation<Boolean> original)` |
+| Object instantiation | `private ObjectType yourHandlerMethod(<arguments of the relevant constructor>, Operation<ObjectType> original)` |
 
 In all of these cases, you can optionally add the enclosing method's parameters to the end, should you require them for additional context.
 
