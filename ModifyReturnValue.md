@@ -4,7 +4,7 @@ Allows you to tweak the value being returned from a method.
 
 Your handler method receives the value about to be returned (optionally followed by the enclosing method's parameters), and should return the adjusted value.
 
-Should be used in favour of `Inject`s with the `cir.setReturnValue(modify(cir.getReturnValue())` pattern, as that pattern does not chain when multiple people do it, whereas this does.
+Should be used in favour of `Inject`s with the `cir.setReturnValue(modify(cir.getReturnValue()))` pattern, as that pattern does not chain when multiple people do it, whereas this does.
 
 ### Example
 When targeting code such as the following:
