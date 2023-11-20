@@ -1,5 +1,3 @@
-_**Note: wrapping object instantiations is currently [in beta](https://github.com/LlamaLad7/MixinExtras/releases). It may be changed in a future release and may cause unforeseen issues in its current state.**_
-
 Allows you to wrap a method call, field get/set, `instanceof` check, or object instantiation.
 
 Your handler method receives the targeted instruction's arguments and an `Operation` representing the operation being wrapped (optionally followed by the enclosing method's parameters). You should return the same type as the wrapped operation does.
