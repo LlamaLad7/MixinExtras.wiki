@@ -1,80 +1,154 @@
-Allows you to capture local variables wherever you need them. Targeting the variables works in exactly the same way as explained [here](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/ModifyVariable.html), so I encourage you to read that.
 
-Possible parameters could look like:
-- `@Local double fov` (captures the only local of type `double` and throws an error if there is more than one)
-- `@Local(ordinal = 1) BlockPos pos` (captures the second local of type `BlockPos`)
-- `@Local(index = 3) int x` (captures the local with LVT index 3)
+Expressions allow you to use java-like strings to target complex pieces of bytecode. Let's have a look at an example first of all, and more thorough documentation will follow:
 
-### Example
+## Example
+*I suggest reading [the WrapOperation page](https://github.com/LlamaLad7/MixinExtras/wiki/WrapOperation) first.*
+
 When targeting code such as the following:
 ```java
-boolean bl1 = complexThing1() && complexThing2() || complexThing3();
-boolean bl2 = !complexThing4() || complexThing5();
+if (this.fallDistance > 0.0F) {  
+    doSomething();
+    doSomeOtherThing();
+}
 ```
-you may wish to change `bl2` in such a way that requires the value of `bl1`.
+you may wish to add your own check in the `if` condition.
 
 This could be done like so: 
 ```java
-@ModifyVariable(method = "targetMethod", at = @At("STORE"), ordinal = 1)
-private boolean modifybl2ForReasons(boolean original, @Local(ordinal = 0) boolean bl1) {
-	return original && YourMod.anotherComplexThing(bl1);
+@Expression("this.fallDistance > 0.0")
+@Definition(id = "fallDistance", at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;fallDistance:F"))
+@WrapOperation(method = "fall", at = @At("MIXINEXTRAS:EXPRESSION"))
+private boolean yourHandler(float left, float right, Operation<Boolean> original) {  
+    return original.call(left, right) && MyMod.shouldFall(this);  
 }
 ```
-Your `ModifyVariable` would work as normal, modifying `bl2`, but you also receive the value of `bl1`.
+Let's unpack that:
 
-#### Code Diff
+ - The `@At` we use in the main `@WrapOperation` is `@At("MIXINEXTRAS:EXPRESSION")`. That simply means the actual target will be expressed in the `@Expression` annotation.
+ - Our `@Expression` defines the code fragment we want to target. This is much more specific than a normal `@At` because it will not only check for the comparison, but also match the left and right hand sides.
+ - We use `@Definition`s to define any identifiers used in our `@Expression`. In this example we define `fallDistance` as referring to the specific `float fallDistance` field in `Entity`. There are several built-in identifiers, like `this`, which you don't need to define.
+ - The `@Expression` will (by default) return the "last" instruction in your expression. In this case that is the `>` comparison, because both the left and right must be evaluated before they can be compared.
+ - Our handler method works like normal. We are wrapping a `>` comparison, and in this specific case that comparison takes 2 floats, so we do as well. We return a `boolean` because that's what a comparison returns, and as normal with `@WrapOperation`, we take an `Operation` representing the thing we're wrapping.
+ - The `@Expression` language has no distinction between floats and doubles, so we simply use `0.0` for the right hand side.
+
+### Code Diff
 ```diff
-  boolean bl2 = !complexThing4() || complexThing5();
-+ bl2 = modifybl2ForReasons(bl2, bl1);
+- if (this.fallDistance > 0.0F) {
++ if (yourHandler(this.fallDistance, 0.0F, args -> args[0] > args[1])) {
+...
 ```
 
-## Mutability
-`@Local` also allows you to capture mutable *references* to local variables. Targeting the locals works in exactly the same way as above, but instead of the local's type, you use [the corresponding reference type](https://github.com/LlamaLad7/MixinExtras/tree/master/src/main/java/com/llamalad7/mixinextras/sugar/ref).
-
-Possible parameters could look like:
-- `@Local LocalDoubleRef fov` (captures a reference to the only local of type `double` and throws an error if there is more than one)
-- `@Local(ordinal = 1) LocalRef<BlockPos> pos` (captures a reference to the second local of type `BlockPos`)
-- `@Local(index = 3) LocalIntRef x` (captures a reference to the local with LVT index 3).
-
-These reference types have `get` and `set` methods providing both read and write access to the variable in question. 
-
-### Example
-When targeting code such as the following:
+## Key things to note
+- `@Expression`s work with *bytecode*, not *source code*, like all of mixin. They are designed to be written in a way similar to source code, for your convenience, but they cannot magically match things you just copy and paste. This is also why you need `@Definition`s in the first place.
+- `@Expression`s cannot currently match expressions involving jumps, e.g. `a && !b`, `a ? b : c`, etc. The slight exception to this is *comparisons*, which can be matched, but can only be used as the *outermost* part of an expression. You could not for example match `print(a == b)`. You also cannot `@ModifyExpressionValue` comparisons, but you can wrap them as shown above. Of course you can use wildcards to match these things as part of a wider expression, see below for them... 
+## Another example
+Let's say we want to inject after this code:
 ```java
-String playerName = player.getName();
-int color = 0xFFFFFFFF;
-
-if (player.isSneaking()) {
-	// ...
-}
-// ...
+this.emitGameEvent(GameEvent.ENTITY_MOUNT, passenger);
 ```
-you may wish to modify both variables at the same time.
-
-This could be done like so: 
+We could do this like so:
 ```java
-@Inject(method = "targetMethod", at = @At(value = "INVOKE", target = "Lsome/package/Player;isSneaking()Z"))
-private void changeNameAndColor(CallbackInfo ci, @Local LocalRef<String> name, @Local LocalIntRef color) {
-	if (name.get().equals("LlamaLad7")) {
-		name.set("Herobrine");
-		color.set(0xFFFF0000);
-	}
+@Expression("this.emitGameEvent(ENTITY_MOUNT, ?)")  
+@Definition(id = "emitGameEvent", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;emitGameEvent(Lnet/minecraft/world/event/GameEvent;Lnet/minecraft/entity/Entity;)V"))  
+@Definition(id = "ENTITY_MOUNT", at = @At(value = "FIELD", target = "Lnet/minecraft/world/event/GameEvent;ENTITY_MOUNT:Lnet/minecraft/world/event/GameEvent;"))  
+@Inject(method = "addPassenger", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))  
+private void yourHandler(CallbackInfo ci) {  
+    System.out.println("Hi!");  
 }
 ```
-Your `Inject` would be passed references to both variables, and your new values would be assigned to the actual variables when your handler method finishes.
+Let's unpack the new stuff:
 
-#### Code Diff
+- In our `@Expression` we used a *wildcard*: `?`. It is not practical to define *everything* in a large expression, so we can use wildcards to omit the things we don't care about. Anything will match in their place. Note that wildcards can be used as expressions, like above, but also as identifiers, e.g. `this.?()`, which will match calls to *any method* on `this` that take no arguments.
+- We can use `@Definition`s to define both methods and fields.
+- There is no need to specify an `opcode` in the `@At("FIELD")` because it is clear from the expression that we want a `GET`, not a `PUT`.
+- Static methods and fields are expressed with no receiver (i.e. `SOME_FIELD`, not `SomeClass.SOME_FIELD`)
+- We can use normal things in our `@At("MIXINEXTRAS:EXPRESSION")`, like `shift` and `ordinal`. `Slice`s also work as expected. The `@Expression` itself will match the "last" thing in the chain, which is the `emitGameEvent` call, and the `shift` will go one instruction forward.
+- ### Code Diff
 ```diff
-  String playerName = player.getName();
-  int color = 0xFFFFFFFF;
-
-+ LocalRef ref1 = new LocalRefImpl(playerName);
-+ LocalIntRef ref2 = new LocalIntRefImpl(color);
-+ changeNameAndColor(null, ref1, ref2);
-+ color = ref2.get();
-+ playerName = ref1.get();
-  if (player.isSneaking()) {
-   	  // ...
-  }
-  // ...
+this.emitGameEvent(GameEvent.ENTITY_MOUNT, passenger);
++ yourHandler(new CallbackInfo());
+...
 ```
+## A more complex example
+Let's say we wanted to modify the result of this code:
+```java
+new BlockStateParticleEffect(ParticleTypes.BLOCK, blockState)
+```
+We could do this like so:
+```java
+@Expression("new BlockStateParticleEffect(BLOCK, blockState)")  
+@Definition(id = "BlockStateParticleEffect", type = BlockStateParticleEffect.class)  
+@Definition(id = "BLOCK", at = @At(value = "FIELD", target = "Lnet/minecraft/particle/ParticleTypes;BLOCK:Lnet/minecraft/particle/ParticleType;"))  
+@Definition(id = "blockState", local = @Local(type = BlockState.class))  
+@ModifyExpressionValue(method = "spawnSprintingParticles", at = @At("MIXINEXTRAS:EXPRESSION"))  
+private BlockStateParticleEffect yourHandler(BlockStateParticleEffect original) {  
+    return YourMod.processParticle(original);  
+}
+```
+Lots to unpack there:
+
+- `@Definition`s can contain not only `@At`s, but also `type`s and `local`s. Types are to be used when targeting instantiations, `instanceof` checks, or casts. The `@Local` annotation works more or less [as explained here](https://github.com/LlamaLad7/MixinExtras/wiki/Local), but with the addition of a `type` parameter to specify the type of the local. Note that because we do not specify an `ordinal`, this will only match if there is exactly 1 local of that type at the targeted place. In a real situation, I would probably use a wildcard for that local, but I've specified it here as an example.
+- As you might expect from the name, `@ModifyExpressionValue` works great with expressions, and you can modify the result of almost every expression with it (more on that later).
+
+### Code Diff
+```diff
+- new BlockStateParticleEffect(ParticleTypes.BLOCK, blockState)
++ yourHandler(new BlockStateParticleEffect(ParticleTypes.BLOCK, blockState))
+...
+```
+## Quickfire Examples
+Here are some pieces of Java code together with expressions you could use to match them:
+
+- `this.pistonMovementDelta[i] = d;`
+	- We could use `this.pistonMovementDelta[?] = ?`
+	- We could make `@Definition`s for the locals if we wanted, but that is likely to be more brittle here
+- `nbt.putShort("Fire", (short)this.fireTicks);`
+	- We could use `?.putShort('Fire', (short) this.fireTicks)`
+	- Note that strings use single quotes since the entire expression will be in a string literal
+	- However in actuality all we'd probably want is `?.putShort('Fire', ?)`
+- `entityKilled instanceof ServerPlayerEntity`
+	- We could use `? instanceof ServerPlayerEntity`
+	- Same comment as above about the local
+- `return this.distance < d * d;`
+	- We could use `return this.distance < ? * ?`
+	- Or we could specify the local
+## Captures
+I mentioned earlier that an `@Expression` will match the "last" thing in the expression, but this is only a default. Consider the code:
+```java
+throw new IllegalStateException("Oh no!");
+```
+We might want to modify that exception before it is thrown, so to target it we could use the expression:
+```java
+throw @(new IllegalStateException('Oh no!'))
+```
+The `@(...)` there is called a *capture*. Instead of returning the "last" instruction (the `throw`), this will return the instantiation, allowing you to `@ModifyExpressionValue` it to your heart's content. 
+If you do not use any captures yourself, then there is an implicit capture around the entire expression, i.e.
+```java
+this.myMethod(5)
+```
+is equivalent to
+```java
+@(this.myMethod(5))
+```
+You can however have multiple explicit captures if you want.
+## Things to watch out for
+- Some things can't be distinguished in bytecode form:
+	- `true`/`false` are equivalent to `1`/`0`
+	- Characters are just numbers, e.g. `'A'` is equivalent to `65`
+	- Comparisons usually cannot be distinguished from their inverses. E.g. `x >= y` looks the same as `x < y` (but with an opposite effect). For that reason if you target a comparison make sure your expression is specific enough that it will only match what you expect. Note that due to `NaN` semantics, this gotcha does not apply to `float`s and `double`s
+	- Be particularly careful when using `== 0` or `!= 0`, because even the simple
+		```java
+		if (myBoolean) { ... }
+		```
+		looks the same as 
+		```java
+		if (myBoolean != false) { ... }
+		```
+		and hence due to point 1, `? != 0` would match it, and due to point 3, `? == 0` would match it. To avoid this just make sure to use a specific expression instead of a wildcard.
+- It is not wise to capture a wildcard. If you were to `@ModifyExpressionValue` it, you may not know what its concrete type is, i.e. it might be a subclass of what you were expecting, meaning your handler signature would be wrong. More generally, if the wildcard represents a "complex" expression (one involving jumps) then it would not be possible to capture it at all, with any injector.
+Instead, try to use a different injector.
+E.g. say we wanted to modify the argument to:
+	```java
+	this.setX(...);
+	```
+	I would not use `this.setX(@(?))` with a `@ModifyExpressionValue`. Instead, use `this.setX(?)` with a `@ModifyArg`.
