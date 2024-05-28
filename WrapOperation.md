@@ -18,6 +18,8 @@ Should be used in favour of `Redirect`s when you are wrapping the original opera
 
 In all of these cases, you can optionally add the enclosing method's parameters to the end, should you require them for additional context.
 
+When `call`ing the `original`, you must pass everything before the `original` in your handler's parameters. You can optionally pass different values to change what the `original` uses.
+
 ### Example
 When targeting code such as the following:
 
