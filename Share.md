@@ -7,7 +7,7 @@ Possible parameters could look like:
 - `@Share("pos") LocalRef<BlockPos> pos`
 - `@Share("x") LocalIntRef x`
 
-The same reference objects will be passed to all handler methods requesting a given ID within a given target method invocation. IDs are per-mixin and it is impossible to share a value between two mixins, so you don't need to worry about including your modid or anything similar in them.
+The same reference objects will be passed to all handler methods requesting a given ID within a given target method invocation. By default, IDs are per-mixin, so you don't need to worry about including your modid or anything similar in them. If you specifically want to share values across mixins, set the `namespace` in the annotation to another value, e.g. your mod ID. (NOTE: `namespace`s are currently in beta, make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases)).
 
 Note: If a `@Share`d value is read from before it has been written to, no exception is thrown and it will simply return the default value for that type (0, 0f, null, etc), much like a field.
 
