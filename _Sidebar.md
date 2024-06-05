@@ -7,5 +7,6 @@
 * [WrapWithCondition](https://github.com/LlamaLad7/MixinExtras/wiki/WrapWithCondition)
 
 ## [Sugar](https://github.com/LlamaLad7/MixinExtras/wiki/Sugar)
+* [Cancellable](https://github.com/LlamaLad7/MixinExtras/wiki/Cancellable) (beta)
 * [Local](https://github.com/LlamaLad7/MixinExtras/wiki/Local)
 * [Share](https://github.com/LlamaLad7/MixinExtras/wiki/Share)
