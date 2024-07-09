@@ -1,5 +1,3 @@
-_**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).**_
-
 Allows you to wrap a whole method. To wrap individual operations within a method, including method calls, see [WrapOperation](https://github.com/LlamaLad7/MixinExtras/wiki/WrapOperation).
 
 Your handler method receives the target method's arguments and an `Operation` representing the method being wrapped. You should return the same type as the wrapped operation does.
