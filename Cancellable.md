@@ -1,5 +1,3 @@
-_**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).**_
-
 Allows you to receive a cancellable `CallbackInfo` or `CallbackInfoReturnable` as appropriate from any kind of injector. This allows you to optionally cancel the target method without being forced to use `@Inject`.
 
 Possible parameters could look like:
