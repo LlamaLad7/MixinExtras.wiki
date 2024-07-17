@@ -1,6 +1,8 @@
 _**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).**_
 
-Expressions allow you to use java-like strings to target complex pieces of bytecode. Let's have a look at an example first of all, and more thorough documentation will follow:
+Expressions allow you to use java-like strings to target complex pieces of bytecode. 
+
+Make sure to follow the [setup](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions-Setup) instructions first. Let's have a look at an example first of all, and more thorough documentation of the expression language itself can be found [here](https://github.com/LlamaLad7/MixinExtras/wiki/Expression-Language):
 
 ## Example
 *I suggest reading [the ModifyExpressionValue page](https://github.com/LlamaLad7/MixinExtras/wiki/ModifyExpressionValue) first.*
