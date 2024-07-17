@@ -1,6 +1,6 @@
-# The `@Expression` language
+## Full documentation for the language used inside `@Expression`s.
 _**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).**_
-Full documentation for the language.
+
 ### Literals
 ```java
 'hello' // String
