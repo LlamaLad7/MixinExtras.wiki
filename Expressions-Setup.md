@@ -1,4 +1,4 @@
-First of all make sure you are on [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).
+First of all make sure you are on [the latest beta](https://github.com/LlamaLad7/MixinExtras/releases).
 You can switch to it as explained in the README for your platform.
 
 ## Mixin Config
