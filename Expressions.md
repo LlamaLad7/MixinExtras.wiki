@@ -1,4 +1,4 @@
-_**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest release](https://github.com/LlamaLad7/MixinExtras/releases).**_
+_**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest beta](https://github.com/LlamaLad7/MixinExtras/releases).**_
 
 Expressions allow you to use java-like strings to target complex pieces of bytecode. 
 
