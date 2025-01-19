@@ -6,7 +6,9 @@ Expressions require you to add the following entry to your mixin config:
 ```json
 {
 	...
-	"minMixinExtrasVersion": "<the version>",
+	"mixinextras": {
+		"minVersion": "<the version>"
+	}
 	...
 }
 ```
