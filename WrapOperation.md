@@ -1,4 +1,11 @@
-Allows you to wrap a method call, field get/set, `instanceof` check, or object instantiation.
+Allows you to wrap many kinds of operations.
+
+It accepts these injection points:
+[`INVOKE`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeInvoke.html), 
+[`FIELD`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.html), 
+[`@Constant`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/Constant.html), 
+[`NEW`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeNew.html) and
+[`MIXINEXTRAS:EXPRESSION`](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions).
 
 Your handler method receives the targeted instruction's arguments and an `Operation` representing the operation being wrapped (optionally followed by the enclosing method's parameters). You should return the same type as the wrapped operation does.
 
@@ -15,6 +22,12 @@ Should be used in favour of `Redirect`s when you are wrapping the original opera
 | Static field write | `private void yourHandlerMethod(FieldType newValue, Operation<Void> original)` |
 | `instanceof` check | `private boolean yourHandlerMethod(Object obj, Operation<Boolean> original)` |
 | Object instantiation | `private ObjectType yourHandlerMethod(<arguments of the relevant constructor>, Operation<ObjectType> original)` |
+| Primitive comparison | `private boolean yourHandlerMethod(theType left, theType right, Operation<Boolean> original)` |
+| Reference comparison | `private boolean yourHandlerMethod(Object left, Object right, Operation<Boolean> original)` |
+| Array element get | `private ElementType yourHandlerMethod(ElementType[] array, int index, Operation<ElementType> original)` |
+| Array element set | `private void yourHandlerMethod(ElementType[] array, int index, ElementType value, Operation<Void> original)` |
+| Object cast | `private CastType yourHandlerMethod(Object object, Operation<CastType> original)` |
+
 
 In all of these cases, you can optionally add the enclosing method's parameters to the end, should you require them for additional context.
 
