@@ -1,4 +1,11 @@
-Allows you to tweak the resultant value of a method call, field get, constant, or new object instantiation.
+Allows you to tweak the resultant value of nearly any expression.
+
+It accepts these injection points:
+[`INVOKE`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeInvoke.html), 
+[`FIELD`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.html), 
+[`CONSTANT`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeConstant.html), 
+[`NEW`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeNew.html) and
+[`MIXINEXTRAS:EXPRESSION`](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions).
 
 Your handler method receives the expression's resultant value (optionally followed by the enclosing method's parameters), and should return the adjusted value.
 
