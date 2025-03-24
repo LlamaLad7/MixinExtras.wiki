@@ -1,5 +1,5 @@
 First of all make sure you are on [the latest beta](https://github.com/LlamaLad7/MixinExtras/releases).
-You can switch to it as explained in the README for your platform.
+You can switch to it as explained in the [README instructions for your platform](https://github.com/LlamaLad7/MixinExtras/?tab=readme-ov-file#setup).
 
 ## Mixin Config
 Expressions require you to add the following entry to your mixin config:
