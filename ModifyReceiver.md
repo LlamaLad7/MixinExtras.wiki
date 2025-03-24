@@ -1,5 +1,10 @@
 Allows you to modify the receiver of a non-static method call or field get/set.
 
+It accepts these injection points:
+[`INVOKE`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeInvoke.html), 
+[`FIELD`](https://jenkins.liteloader.com/view/Other/job/Mixin/javadoc/org/spongepowered/asm/mixin/injection/points/BeforeFieldAccess.html) and
+[`MIXINEXTRAS:EXPRESSION`](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions).
+
 Your handler method receives the targeted instruction's arguments (optionally followed by the enclosing method's parameters), and should return the adjusted receiver for the operation.
 
 Should be used in favour of `Redirect`s when you are simply inspecting or conditionally modifying the receiver of an operation, as unlike `Redirect`s, this chains when used by multiple people.
