@@ -1,5 +1,5 @@
 ## Full documentation for the language used inside `@Expression`s.
-_**This feature is in beta. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest beta](https://github.com/LlamaLad7/MixinExtras/releases).**_
+_**This feature is in the RC phase. It may be changed in a future release and may cause unforeseen issues in its current state. Make sure you are using [the latest pre-release](https://github.com/LlamaLad7/MixinExtras/releases).**_
 
 ### Literals
 ```java
