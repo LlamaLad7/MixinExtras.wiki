@@ -11,7 +11,7 @@
 * [Local](https://github.com/LlamaLad7/MixinExtras/wiki/Local)
 * [Share](https://github.com/LlamaLad7/MixinExtras/wiki/Share)
 
-## Expressions (pre-release)
+## Expressions
 * [Setup](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions-Setup)
 * [Tutorial](https://github.com/LlamaLad7/MixinExtras/wiki/Expressions)
 * [Language](https://github.com/LlamaLad7/MixinExtras/wiki/Expression-Language)
