@@ -12,7 +12,7 @@ Expressions require you to add the following entry to your mixin config:
 	...
 }
 ```
-This will be used to gate behavioural changes as the feature evolves. Note that during its beta period, to reduce the permanent maintenance effort, some changes may not be gated, and you accept that if such changes affect your mixins you will need to update them. Such cases should, however, be rare and niche, and I will communicate them clearly.
+This will be used to gate behavioural changes as the feature evolves.
 
 ## MCDev
 Expressions have incredible support in the latest releases of the **Minecraft Development** IntelliJ IDEA Plugin. Make sure both your IDE and the plugin are up-to-date.
